@@ -1,75 +1,17 @@
 {
- "note": "Each case is one rejected application in the dataset, picked for how much of the trail it has: posting date, queue size, company record, mandatory skills.",
+ "note": "Each case is one rejected application in the dataset, chosen for how much of the trail it carries: posting date, queue size, company record, mandatory skills.",
  "cases": [
   {
    "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
    "company": "Magnatech Group",
    "status": "Rejected",
-   "applied_on": "2026-12-07",
+   "applied_on": "2026-12-08",
    "posted_on": "2026-12-07",
-   "days_after": 0,
+   "days_after": 1,
    "pool_applications": 1533,
    "company_applications": 5584,
    "company_shortlisted": 173,
    "candidate_years": 2,
-   "candidate_skills": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
-   "missing": [
-    "angularjs",
-    "application architecture",
-    "django",
-    "flask",
-    "python",
-    "ruby on rails",
-    "sql"
-   ],
-   "pay": [
-    7,
-    10
-   ],
-   "verdict": "Applied 0 days after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
-  },
-  {
-   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
-   "company": "Magnatech Group",
-   "status": "Rejected",
-   "applied_on": "2026-12-07",
-   "posted_on": "2026-12-07",
-   "days_after": 0,
-   "pool_applications": 1533,
-   "company_applications": 5584,
-   "company_shortlisted": 173,
-   "candidate_years": 3.2,
-   "candidate_skills": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
    "missing": [
     "angularjs",
     "application architecture",
@@ -78,90 +20,63 @@
     "node.js",
     "ruby on rails"
    ],
-   "pay": [
-    7,
-    10
-   ],
-   "verdict": "Applied 0 days after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+   "verdict": "Applied 1 day after the posting went up; 1533 applications ended up on it. The company shortlisted 173 of 5584 applications it received (3.1%). The posting marks angularjs, application architecture, django as mandatory, and the profile does not list them. That is a filter that fires before a human reads anything."
   },
   {
-   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
-   "company": "Magnatech Group",
+   "job_title": "SQL (0-3 yrs)",
+   "company": "Clarmark Solutions",
    "status": "Rejected",
-   "applied_on": "2026-12-08",
-   "posted_on": "2026-12-07",
+   "applied_on": "2026-07-14",
+   "posted_on": "2026-07-13",
    "days_after": 1,
-   "pool_applications": 1533,
-   "company_applications": 5584,
-   "company_shortlisted": 173,
-   "candidate_years": 2,
-   "candidate_skills": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
+   "pool_applications": 838,
+   "company_applications": 2560,
+   "company_shortlisted": 14,
+   "candidate_years": 2.5,
    "missing": [
-    "angularjs",
-    "application architecture",
-    "django",
-    "flask",
-    "node.js",
-    "ruby on rails",
+    "data analyst",
+    "data analytics",
+    "data visualization",
+    "power bi",
+    "tableau"
+   ],
+   "verdict": "Applied 1 day after the posting went up; 838 applications ended up on it. The company shortlisted 14 of 2560 applications it received (0.5%). The posting marks data analyst, data analytics, data visualization as mandatory, and the profile does not list them. That is a filter that fires before a human reads anything."
+  },
+  {
+   "job_title": "Python/SQL (1-8 yrs)",
+   "company": "Equibit Software",
+   "status": "Rejected",
+   "applied_on": "2026-03-18",
+   "posted_on": "2026-03-17",
+   "days_after": 1,
+   "pool_applications": 623,
+   "company_applications": 2439,
+   "company_shortlisted": 98,
+   "candidate_years": 2,
+   "missing": [
+    "data analyst",
+    "data analytics",
+    "excel",
     "sql"
    ],
-   "pay": [
-    7,
-    10
-   ],
-   "verdict": "Applied 1 day after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+   "verdict": "Applied 1 day after the posting went up; 623 applications ended up on it. The company shortlisted 98 of 2439 applications it received (4.0%). The posting marks data analyst, data analytics, excel as mandatory, and the profile does not list them. That is a filter that fires before a human reads anything."
   },
   {
-   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
-   "company": "Magnatech Group",
+   "job_title": "Frontend Developer - AngularJS (1-3 yrs)",
+   "company": "Arcfield Interactive",
    "status": "Rejected",
-   "applied_on": "2026-12-08",
-   "posted_on": "2026-12-07",
+   "applied_on": "2026-01-11",
+   "posted_on": "2026-01-10",
    "days_after": 1,
-   "pool_applications": 1533,
-   "company_applications": 5584,
-   "company_shortlisted": 173,
-   "candidate_years": 3,
-   "candidate_skills": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
+   "pool_applications": 588,
+   "company_applications": 3042,
+   "company_shortlisted": 18,
+   "candidate_years": 2.4,
    "missing": [
     "angularjs",
-    "application architecture",
-    "flask",
-    "node.js",
-    "ruby on rails"
+    "frontend architecture"
    ],
-   "pay": [
-    7,
-    10
-   ],
-   "verdict": "Applied 1 day after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, flask as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+   "verdict": "Applied 1 day after the posting went up; 588 applications ended up on it. The company shortlisted 18 of 3042 applications it received (0.6%). The posting marks angularjs, frontend architecture as mandatory, and the profile does not list them. That is a filter that fires before a human reads anything."
   }
  ]
 }
