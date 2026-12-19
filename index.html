@@ -314,7 +314,7 @@ function showCompany(name){
   else verdict=`Shortlisted ${fmt(r[3])} of ${fmt(r[1])} applications (${pctS(r[3],r[1],2)}), against a median company of ${pctS(sMed,1,1)} for companies taking a similar volume.`;
   const card=$('#card');
   card.innerHTML=`
-    <div class="head"><div class="name">${esc(r[0])}</div><span class="pill">${fmt(r[1])} applications</span><span class="pill amber">${pctl}th percentile</span></div>
+    <div class="head"><div class="name">${esc(r[0])}</div><span class="pill">${fmt(r[1])} applications</span><span class="pill amber">${pctl}th pct on reply rate</span></div>
     <div class="big">${pctS(t,r[1],1)} <span class="u">of applications got any recruiter action (${fmt(t)} of ${fmt(r[1])})</span></div>
     <div class="small">Shortlisted ${fmt(r[3])} (${pctS(r[3],r[1],2)}). Rejected ${fmt(r[4])}. All companies median: ${pctS(med,1,1)}. Companies of similar volume median: ${pctS(sMed,1,1)}.</div>
     <div class="grid2">
@@ -382,7 +382,7 @@ async function loadAutopsy(){
           <dt>Applied</dt><dd>${esc(c.applied_on)}${c.days_after_post!=null?`, <b>${c.days_after_post} days</b> after the posting went up`:''}</dd>
           <dt>Queue at that point</dt><dd>${fmt(c.pool_applications)} applications on the posting in total</dd>
           <dt>This company's record</dt><dd>${fmt(c.company_applications)} applications, ${fmt(c.company_shortlisted)} shortlisted (${pctS(c.company_shortlisted,c.company_applications,1)})</dd>
-          <dt>Candidate</dt><dd>${c.candidate_years} years experience, ${c.candidate_skills.length} skills on the profile</dd>
+          <dt>Candidate</dt><dd>${c.candidate_years} years of experience recorded in the dataset</dd>
           <dt>Mandatory lines not evidenced</dt><dd>${c.missing.length? c.missing.map(m=>`<span class="pill">${esc(m)}</span>`).join('') : 'none: the candidate covered every mandatory skill'}</dd>
         </dl>
         <div class="why">${esc(c.verdict)}</div>
