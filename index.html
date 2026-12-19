@@ -220,11 +220,12 @@ function touched(r){ return r[2]+r[3]+r[4]+r[5]; }
 
 function renderHist(){
   const buckets=new Array(11).fill(0);
-  let sumRate=0, zero=0;
+  let zero=0;
   for(const r of DATA.rows){
     const t=touched(r), rate=r[1]? t/r[1] : 0;
-    sumRate+=rate; if(t===0) zero++;
-    let b=Math.min(10,Math.floor(rate*10)); if(rate===1) b=9; buckets[b]++;
+    if(t===0){ zero++; buckets[0]++; continue; }
+    const b=Math.min(10, Math.max(1, Math.ceil(rate*10)));
+    buckets[b]++;
   }
   const max=Math.max(...buckets);
   const W=1000,H=240,pad=26,bw=(W-pad*2)/buckets.length;
@@ -233,12 +234,13 @@ function renderHist(){
     const h=(v/max)*(H-70);
     const x=pad+i*bw+2, y=H-40-h;
     svg+=`<rect x="${x}" y="${y}" width="${bw-4}" height="${h}" fill="${i===0?'#ff7a2f':'#39414d'}"></rect>`;
-    svg+=`<text x="${x+(bw-4)/2}" y="${H-24}" fill="#5c636c" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${i*10}-${i===10?'100':(i+1)*10}%</text>`;
+    const lab = i===0? '0%' : ((i-1)*10===0? '1-10%' : ((i-1)*10)+'-'+(i*10)+'%');
+    svg+=`<text x="${x+(bw-4)/2}" y="${H-24}" fill="#5c636c" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${lab}</text>`;
     if(v>0) svg+=`<text x="${x+(bw-4)/2}" y="${y-6}" fill="#8b929b" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${fmt(v)}</text>`;
   });
   $('#hist').innerHTML=svg;
   const med=median(DATA.rows.map(r=>r[1]?touched(r)/r[1]:0));
-  $('#histNote').textContent = `${fmt(DATA.rows.length)} companies, each company counted once. ${fmt(zero)} of them (${pctS(zero,DATA.rows.length,1)}) had no recruiter action on any application.`;
+  $('#histNote').textContent = `${fmt(DATA.rows.length)} companies, each counted once. The first bar is companies where no recruiter action was recorded on any application: ${fmt(zero)} of them (${pctS(zero,DATA.rows.length,1)}).`;
   $('#histMed').textContent = `median company reply rate ${pctS(med,1,1)}`;
 }
 
