@@ -118,8 +118,8 @@ footer{padding:40px 0 70px;color:var(--dim);font-size:12px}
   <div class="stats" id="heroStats">
     <div class="stat"><div class="n" id="s-apps">1,413,004</div><div class="l">applications in the dataset</div></div>
     <div class="stat"><div class="n" id="s-short">22,144</div><div class="l">of them shortlisted (1.6%)</div></div>
-    <div class="stat hot"><div class="n" id="s-never">3,756</div><div class="l">companies that shortlisted nobody</div></div>
-    <div class="stat"><div class="n" id="s-comp">5,472</div><div class="l">companies with 50+ applications</div></div>
+    <div class="stat"><div class="n" id="s-comp">5,472</div><div class="l">companies that took 50 or more</div></div>
+    <div class="stat hot"><div class="n" id="s-never">3,756</div><div class="l">of those 5,472 shortlisted nobody</div></div>
   </div>
   <div class="searchbox">
     <input type="search" id="q" placeholder="Search a company. Try a name from a posting you were rejected by." autocomplete="off" spellcheck="false">
@@ -205,12 +205,14 @@ async function boot(){
 
 function renderHero(){
   const t = META && META.totals;
+  const n = DATA.rows.length;
+  const never = DATA.rows.filter(r=>r[3]===0).length;
   if(t){
     $('#s-apps').textContent = fmt(+t.applications);
     $('#s-short').textContent = fmt(+t.shortlists)+' ('+pctS(+t.shortlists,+t.applications,1)+')';
-    $('#s-never').textContent = fmt(+t.never_shortlisted);
-    $('#s-comp').textContent = fmt(+t.companies_with_at_least_50_applications||DATA.rows.length);
   }
+  $('#s-comp').textContent = fmt(n);
+  $('#s-never').textContent = fmt(never)+' ('+pctS(never,n,1)+')';
 }
 
 function touched(r){ return r[2]+r[3]+r[4]+r[5]; }
