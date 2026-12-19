@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ghost Index: what happens after you apply</title>
+<meta name="description" content="Per-company reply rates from 1,413,004 hirist applications. 5,472 companies took 50 or more applications. 3,756 of them shortlisted nobody.">
+<style>
+:root{
+  --bg:#0a0b0d; --panel:#111316; --panel2:#171a1e; --line:#23262b;
+  --ink:#e9eaec; --mute:#8b929b; --dim:#5c636c;
+  --amber:#ff7a2f; --amber-dim:#7a3a17; --ghost:#6f7cff; --ok:#38d39f; --bad:#ff5c5c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.brand b{color:var(--amber)}
+nav{display:flex;gap:16px;margin-left:auto;font-size:13px}
+nav a{color:var(--mute)}
+nav a:hover{color:var(--ink);text-decoration:none}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px;letter-spacing:.02em}
+p{margin:0 0 12px;color:#c9ced5}
+.lede{font-size:17px;color:#c9ced5;max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+.tiny{font-size:12px;color:var(--dim)}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 20% -10%,rgba(255,122,47,.08),transparent 70%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 10px}
+.stat{background:var(--panel);padding:18px 16px}
+.stat .n{font-family:var(--mono);font-size:clamp(20px,2.6vw,30px);color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--mute);margin-top:6px}
+.stat.hot .n{color:var(--amber)}
+.searchbox{position:relative;margin:26px 0 0}
+input[type=search]{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:17px;padding:16px 18px;border-radius:2px;outline:none;font-family:var(--sans)}
+input[type=search]:focus{border-color:var(--amber-dim);box-shadow:0 0 0 3px rgba(255,122,47,.08)}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--panel2);border:1px solid var(--line);max-height:340px;overflow:auto;z-index:20;display:none}
+.suggest.open{display:block}
+.sug{display:flex;gap:12px;align-items:baseline;padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.03)}
+.sug:hover,.sug.active{background:#1e2228}
+.sug .nm{flex:1;font-size:14px}
+.sug .v{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.card{border:1px solid var(--line);background:var(--panel);padding:22px;margin-top:18px;display:none}
+.card.show{display:block}
+.card .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.card .name{font-family:var(--serif);font-size:26px}
+.big{font-family:var(--mono);font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin:14px 0 2px}
+.big .u{font-size:14px;color:var(--mute);letter-spacing:0}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:18px}
+.bars{margin-top:8px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.bar .lab{width:120px;color:var(--mute);flex:none}
+.bar .track{flex:1;height:10px;background:#1b1e23;position:relative;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--ghost)}
+.bar .fill.sl{background:var(--ok)} .bar .fill.rj{background:var(--bad)} .bar .fill.ot{background:#8b6cff}
+.bar .num{width:96px;text-align:right;font-family:var(--mono);font-size:12px;color:#c9ced5;flex:none}
+.verdict{border-left:2px solid var(--amber);padding:10px 14px;background:#14100c;font-size:14px;margin-top:14px;color:#e6d9cf}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--ink)}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tr.row:hover td{background:#14171b;cursor:pointer}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
+.pill.amber{border-color:var(--amber-dim);color:var(--amber)}
+.chart{width:100%;height:auto;display:block;margin-top:12px}
+.method{background:var(--panel);border:1px solid var(--line);padding:22px;margin-top:18px}
+.method h3{color:var(--amber)}
+.method ul{margin:0;padding-left:18px;color:#c9ced5;font-size:14px}
+.method li{margin:7px 0}
+.btn{background:transparent;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:12px;padding:8px 12px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
+.btn:hover{border-color:var(--amber-dim);color:var(--amber)}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.skill{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:10px 0}
+.skill .top{display:flex;align-items:baseline;gap:12px}
+.skill .sname{font-family:var(--mono);font-size:15px;color:var(--ink);flex:1}
+.skill .cnt{font-family:var(--mono);font-size:20px;color:var(--amber)}
+.skill .jobs{margin-top:10px;display:none}
+.skill.open .jobs{display:block}
+.skill .job{display:flex;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid rgba(255,255,255,.04)}
+.skill .job .t{flex:1}
+.skill .job .m{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.case{border:1px solid var(--line);background:var(--panel);padding:18px;margin:12px 0}
+.case .hd{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.case .jt{font-family:var(--serif);font-size:19px}
+.case dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:14px 0 0;font-size:13px}
+.case dt{color:var(--mute)} .case dd{margin:0;color:#c9ced5}
+.case .why{margin-top:12px;border-left:2px solid var(--ghost);padding:8px 12px;background:#101218;font-size:13.5px}
+footer{padding:40px 0 70px;color:var(--dim);font-size:12px}
+.loading{color:var(--dim);font-family:var(--mono);font-size:12px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.case dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap in">
+  <div class="brand">Ghost <b>Index</b></div>
+  <nav>
+    <a href="#index">Index</a><a href="#ghosts">Biggest ghosts</a><a href="#skills">Skill ROI</a><a href="#autopsy">Autopsy</a><a href="#method">Method</a>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">hirist, 2025 to 15 Dec 2026 · 1,413,004 applications</div>
+  <h1>Every job board shows you the listing.<br>None of them show you what happened next.</h1>
+  <p class="lede">This is the other half: for every company that took 50 or more applications on hirist, how many of those applications a recruiter ever touched, and how many were shortlisted. Search a company. See its record.</p>
+  <div class="stats" id="heroStats">
+    <div class="stat"><div class="n" id="s-apps">1,413,004</div><div class="l">applications in the dataset</div></div>
+    <div class="stat"><div class="n" id="s-short">22,144</div><div class="l">of them shortlisted (1.6%)</div></div>
+    <div class="stat hot"><div class="n" id="s-never">3,756</div><div class="l">companies that shortlisted nobody</div></div>
+    <div class="stat"><div class="n" id="s-comp">5,472</div><div class="l">companies with 50+ applications</div></div>
+  </div>
+  <div class="searchbox">
+    <input type="search" id="q" placeholder="Search a company. Try a name from a posting you were rejected by." autocomplete="off" spellcheck="false">
+    <div class="suggest" id="sug"></div>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+
+<section id="index"><div class="wrap">
+  <div class="kicker">The distribution</div>
+  <h2>Most companies reply to almost nobody, and a few reply to everybody.</h2>
+  <p class="lede">Each bar counts companies by the share of their applications a recruiter ever acted on: viewed, shortlisted or rejected. The companies at zero took the application and did nothing with it.</p>
+  <svg class="chart" id="hist" viewBox="0 0 1000 240" preserveAspectRatio="none"></svg>
+  <div class="row-between" style="margin-top:6px">
+    <div class="tiny" id="histNote">loading</div>
+    <div class="tiny" id="histMed"></div>
+  </div>
+
+  <div style="margin-top:40px" class="row-between">
+    <h2 style="margin:0">The table</h2>
+    <div>
+      <button class="btn" id="toggleAll">Show all 5,472</button>
+    </div>
+  </div>
+  <p class="small" style="margin-top:8px">Click a column to sort. Click a row to open its card.</p>
+  <table id="tbl"><thead><tr>
+    <th data-k="0">Company</th><th class="num" data-k="1">Applications</th><th class="num" data-k="2">Touched</th><th class="num" data-k="3">Shortlisted</th><th class="num" data-k="4">Reply rate</th><th class="num" data-k="5">Shortlist rate</th>
+  </tr></thead><tbody></tbody></table>
+  <div class="tiny" id="tblNote" style="margin-top:8px"></div>
+</div></section>
+
+<section id="ghosts"><div class="wrap">
+  <div class="kicker">The biggest ghosts</div>
+  <h2>Companies that took thousands of applications and shortlisted none.</h2>
+  <p class="lede">Ranked by applications received. Every one of these has zero shortlists in the dataset, including several where recruiters opened the application thousands of times.</p>
+  <div id="ghostList"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="kicker">Skill ROI</div>
+  <h2>Learn this one skill, and this many more postings open.</h2>
+  <p class="lede" id="skillLede">Loading the profile and the counts.</p>
+  <div id="skillMeta" class="small"></div>
+  <div id="skillList" style="margin-top:18px"></div>
+</div></section>
+
+<section id="autopsy"><div class="wrap">
+  <div class="kicker">Application autopsy</div>
+  <h2>One application, taken apart.</h2>
+  <p class="lede">Not advice. A specific diagnosis for specific applications: how old the posting was when the application landed, how many people were in the queue, what the company's record is, and which mandatory lines the candidate never evidenced.</p>
+  <div id="cases"><div class="loading">loading</div></div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="kicker">Method</div>
+  <h2>What is counted, and what it cannot tell you.</h2>
+  <div class="method" id="methodBox"><div class="loading">loading</div></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Built on the hirist Techground MCP, 19 December 2026. Read-only queries over applications, jobs, companies and job_skills. Every figure on this page comes from those queries; the queries are in the repo.</div>
+  <div style="margin-top:8px">Company, candidate and institute names in the dataset are fictional. Application outcomes, skills, salaries and dates are the real shape of hirist's 2025 to 2026 data.</div>
+</div></footer>
+
+<script>
+const fmt=n=>n.toLocaleString('en-US');
+let DATA=null, META=null;
+const $=s=>document.querySelector(s);
+const pct=(a,b)=> b? (100*a/b) : 0;
+const pctS=(a,b,dp=2)=> b? (100*a/b).toFixed(dp)+'%' : '0%';
+
+function median(arr){ if(!arr.length) return 0; const s=[...arr].sort((x,y)=>x-y); const m=s.length>>1; return s.length%2? s[m] : (s[m-1]+s[m])/2; }
+
+async function boot(){
+  try{
+    const [c,m]=await Promise.all([fetch('data/companies.json').then(r=>r.json()), fetch('data/meta.json').then(r=>r.json()).catch(()=>null)]);
+    DATA=c; META=m;
+  }catch(e){ document.getElementById('heroStats').insertAdjacentHTML('afterend','<p class="small">Could not load data/companies.json. Serve this page from the repo root.</p>'); return; }
+  renderHero(); renderHist(); renderTable(); renderGhosts(); renderMethod();
+  wireSearch();
+  loadSkills(); loadAutopsy();
+}
+
+function renderHero(){
+  const t = META && META.totals;
+  if(t){
+    $('#s-apps').textContent = fmt(+t.applications);
+    $('#s-short').textContent = fmt(+t.shortlists)+' ('+pctS(+t.shortlists,+t.applications,1)+')';
+    $('#s-never').textContent = fmt(+t.never_shortlisted);
+    $('#s-comp').textContent = fmt(+t.companies_with_at_least_50_applications||DATA.rows.length);
+  }
+}
+
+function touched(r){ return r[2]+r[3]+r[4]+r[5]; }
+
+function renderHist(){
+  const buckets=new Array(11).fill(0);
+  let sumRate=0, zero=0;
+  for(const r of DATA.rows){
+    const t=touched(r), rate=r[1]? t/r[1] : 0;
+    sumRate+=rate; if(t===0) zero++;
+    let b=Math.min(10,Math.floor(rate*10)); if(rate===1) b=9; buckets[b]++;
+  }
+  const max=Math.max(...buckets);
+  const W=1000,H=240,pad=26,bw=(W-pad*2)/buckets.length;
+  let svg='';
+  buckets.forEach((v,i)=>{
+    const h=(v/max)*(H-70);
+    const x=pad+i*bw+2, y=H-40-h;
+    svg+=`<rect x="${x}" y="${y}" width="${bw-4}" height="${h}" fill="${i===0?'#ff7a2f':'#39414d'}"></rect>`;
+    svg+=`<text x="${x+(bw-4)/2}" y="${H-24}" fill="#5c636c" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${i*10}-${i===10?'100':(i+1)*10}%</text>`;
+    if(v>0) svg+=`<text x="${x+(bw-4)/2}" y="${y-6}" fill="#8b929b" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${fmt(v)}</text>`;
+  });
+  $('#hist').innerHTML=svg;
+  const med=median(DATA.rows.map(r=>r[1]?touched(r)/r[1]:0));
+  $('#histNote').textContent = `${fmt(DATA.rows.length)} companies, each company counted once. ${fmt(zero)} of them (${pctS(zero,DATA.rows.length,1)}) had no recruiter action on any application.`;
+  $('#histMed').textContent = `median company reply rate ${pctS(med,1,1)}`;
+}
+
+let sortKey=1, sortDir=-1, showingAll=false;
+function renderTable(){
+  const rows=[...DATA.rows].sort((a,b)=>{
+    const av=sortKey===4? (a[1]?touched(a)/a[1]:0) : sortKey===5? (a[1]?a[3]/a[1]:0) : a[sortKey];
+    const bv=sortKey===4? (b[1]?touched(b)/b[1]:0) : sortKey===5? (b[1]?b[3]/b[1]:0) : b[sortKey];
+    return (av>bv?1:av<bv?-1:0)*sortDir;
+  });
+  const n = showingAll? rows.length : 100;
+  const tb=$('#tbl tbody'); tb.innerHTML='';
+  rows.slice(0,n).forEach(r=>{
+    const t=touched(r);
+    const tr=document.createElement('tr'); tr.className='row';
+    tr.innerHTML=`<td>${esc(r[0])}</td><td class="num">${fmt(r[1])}</td><td class="num">${fmt(t)}</td><td class="num">${fmt(r[3])}</td><td class="num">${pctS(t,r[1],1)}</td><td class="num">${pctS(r[3],r[1],2)}</td>`;
+    tr.onclick=()=>{ showCompany(r[0]); };
+    tb.appendChild(tr);
+  });
+  $('#tblNote').textContent=`showing ${fmt(Math.min(n,rows.length))} of ${fmt(rows.length)} companies. Reply rate = share of applications a recruiter acted on (viewed, shortlisted, rejected or otherwise moved). Shortlist rate = share shortlisted.`;
+  $('#toggleAll').textContent = showingAll? 'Show top 100' : `Show all ${fmt(rows.length)}`;
+}
+
+function renderGhosts(){
+  const ghosts=DATA.rows.filter(r=>r[3]===0).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  $('#ghostList').innerHTML=ghosts.map(r=>{
+    const t=touched(r);
+    return `<div class="skill"><div class="top"><div class="sname">${esc(r[0])}</div>
+      <div class="m mono" style="font-size:13px;color:#c9ced5">${fmt(r[1])} applications · ${fmt(t)} opened · <span style="color:#ff5c5c">0 shortlisted</span></div></div>
+      <div class="bars"><div class="bar"><div class="lab">Opened</div><div class="track"><div class="fill" style="width:${pct(t,r[1])}%"></div></div><div class="num">${fmt(t)}</div></div></div></div>`;
+  }).join('');
+}
+
+function wireSearch(){
+  const q=$('#q'), sug=$('#sug');
+  const names=DATA.rows.map(r=>r[0]);
+  function pick(){
+    const v=q.value.trim().toLowerCase(); sug.innerHTML=''; 
+    if(v.length<2){ sug.classList.remove('open'); return; }
+    const starts=[], has=[];
+    for(const r of DATA.rows){
+      const nm=r[0].toLowerCase();
+      if(nm.startsWith(v)) starts.push(r); else if(nm.includes(v)) has.push(r);
+      if(starts.length>8) break;
+    }
+    const out=starts.concat(has).slice(0,8);
+    if(!out.length){ sug.innerHTML=`<div class="sug"><div class="nm">No company in the dataset matches that.</div></div>`; sug.classList.add('open'); return; }
+    out.forEach(r=>{
+      const d=document.createElement('div'); d.className='sug';
+      d.innerHTML=`<div class="nm">${esc(r[0])}</div><div class="v">${fmt(r[1])} applied</div><div class="v">${pctS(r[3],r[1],2)} shortlisted</div>`;
+      d.onclick=()=>{ q.value=r[0]; sug.classList.remove('open'); showCompany(r[0]); };
+      sug.appendChild(d);
+    });
+    sug.classList.add('open');
+  }
+  q.addEventListener('input',pick);
+  q.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const first=sug.querySelector('.sug'); if(first) first.click(); } });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.searchbox')) sug.classList.remove('open'); });
+}
+
+function showCompany(name){
+  const r=DATA.rows.find(x=>x[0]===name); if(!r) return;
+  const t=touched(r);
+  const rates=DATA.rows.map(x=>x[1]?touched(x)/x[1]:0);
+  const rate=r[1]?t/r[1]:0;
+  const better=rates.filter(x=>x<rate).length;
+  const pctl=Math.round(100*better/rates.length);
+  const med=median(rates);
+  const similar=DATA.rows.filter(x=>x[1]>=r[1]*0.5 && x[1]<=r[1]*2);
+  const sMed=median(similar.map(x=>x[1]?touched(x)/x[1]:0));
+  let verdict;
+  if(r[3]===0 && t===0) verdict=`Ghost. Not one of the ${fmt(r[1])} applications got a single recruiter action.`;
+  else if(r[3]===0) verdict=`Opened but never shortlisted. Recruiters acted on ${fmt(t)} of ${fmt(r[1])} applications (${pctS(t,r[1],1)}) and shortlisted none of them.`;
+  else verdict=`Shortlisted ${fmt(r[3])} of ${fmt(r[1])} applications (${pctS(r[3],r[1],2)}), against a median company of ${pctS(sMed,1,1)} for companies taking a similar volume.`;
+  const card=$('#card');
+  card.innerHTML=`
+    <div class="head"><div class="name">${esc(r[0])}</div><span class="pill">${fmt(r[1])} applications</span><span class="pill amber">${pctl}th percentile</span></div>
+    <div class="big">${pctS(t,r[1],1)} <span class="u">of applications got any recruiter action (${fmt(t)} of ${fmt(r[1])})</span></div>
+    <div class="small">Shortlisted ${fmt(r[3])} (${pctS(r[3],r[1],2)}). Rejected ${fmt(r[4])}. All companies median: ${pctS(med,1,1)}. Companies of similar volume median: ${pctS(sMed,1,1)}.</div>
+    <div class="grid2">
+      <div>
+        <div class="bars">
+          <div class="bar"><div class="lab">Only applied</div><div class="track"><div class="fill" style="width:${pct(r[1]-t,r[1])}%;background:#2c323b"></div></div><div class="num">${fmt(r[1]-t)}</div></div>
+          <div class="bar"><div class="lab">Viewed</div><div class="track"><div class="fill" style="width:${pct(r[2],r[1])}%"></div></div><div class="num">${fmt(r[2])}</div></div>
+          <div class="bar"><div class="lab">Shortlisted</div><div class="track"><div class="fill sl" style="width:${pct(r[3],r[1])}%"></div></div><div class="num">${fmt(r[3])}</div></div>
+          <div class="bar"><div class="lab">Rejected</div><div class="track"><div class="fill rj" style="width:${pct(r[4],r[1])}%"></div></div><div class="num">${fmt(r[4])}</div></div>
+          <div class="bar"><div class="lab">Other action</div><div class="track"><div class="fill ot" style="width:${pct(r[5],r[1])}%"></div></div><div class="num">${fmt(r[5])}</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="verdict">${esc(verdict)}</div>
+        <p class="tiny" style="margin-top:12px">Bar widths are shares of this company's ${fmt(r[1])} applications. A status is the recruiter's latest action on that application. Silence here is not proof the company never replies to anyone: see the method.</p>
+      </div>
+    </div>`;
+  card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function renderMethod(){
+  const t=META||{};
+  const ds=(t.dataset_info||[]).map(x=>`${esc(x.k)}: ${esc(String(x.v))}`).join(' · ');
+  $('#methodBox').innerHTML=`
+    <h3>The denominator</h3>
+    <ul>
+      <li><b>5,472 companies</b> took <b>50 or more applications</b> in this dataset. Companies below 50 applications are left out: with a handful of applications a zero tells you nothing.</li>
+      <li><b>1,413,004 applications</b> across all 9,939 companies that received at least one. The 5,472 covered here hold the overwhelming majority of them.</li>
+      <li>Data runs to <b>15 December 2026</b>. Application outcomes are as recorded then; a company that replies next week is not counted as replying today.</li>
+      <li>Reply rate = applications whose latest status is anything other than "Applied": viewed, shortlisted, rejected, called, downloaded, saved or other. Shortlist rate counts only "Shortlisted".</li>
+    </ul>
+    <h3 style="margin-top:18px">What this cannot tell you</h3>
+    <ul>
+      <li><b>No reply in this dataset is not proof a company never replies to anyone.</b> It means no recruiter action was recorded on any application it received here, in this window.</li>
+      <li>Jobs were sampled with a cap of <b>30 per company</b>, so a company's count here is not its hiring volume.</li>
+      <li>Status is the recruiter's <b>latest</b> action. A shortlist that was later rejected reads as rejected; the dataset does not keep the full trail.</li>
+      <li>Company names are <b>fictional</b> in this dataset. The behaviour is real; the names are not. Do not go and name a real company on the strength of a row here.</li>
+      <li>Every number on this page comes from a read-only query against the hirist MCP. The queries are in the repo under <span class="mono">queries/</span>.</li>
+    </ul>
+    <div class="tiny" style="margin-top:14px">${ds?('dataset_info: '+ds):''}</div>`;
+}
+
+async function loadSkills(){
+  try{
+    const s=await fetch('data/skillroi.json').then(r=>r.json());
+    $('#skillLede').textContent=s.lede;
+    $('#skillMeta').innerHTML=`<span class="pill">${fmt(s.universe.active_jobs)} active jobs</span><span class="pill">${fmt(s.universe.jobs_open_now)} open to this profile today</span><span class="pill">min experience ≤ ${s.universe.max_experience}</span>`;
+    $('#skillList').innerHTML=s.skills.map(k=>`
+      <div class="skill" onclick="this.classList.toggle('open')">
+        <div class="top"><div class="sname">+ ${esc(k.skill)}</div><div class="cnt">+${fmt(k.unlocked)}</div><div class="tiny">postings open</div></div>
+        <div class="tiny">${fmt(k.total_mandatory)} active postings at this experience level ask for it as mandatory. ${fmt(k.unlocked)} of those need nothing you do not already have.</div>
+        <div class="jobs">${k.jobs.map(j=>`<div class="job"><div class="t">${esc(j.title)} <span class="tiny">· ${esc(j.company)}</span></div><div class="m">${j.min_lpa?('₹'+j.min_lpa+'–'+j.max_lpa+' LPA'):'pay not published'} · ${fmt(j.applications)} applied</div></div>`).join('')}</div>
+      </div>`).join('');
+  }catch(e){ $('#skillLede').textContent='Skill ROI data not loaded yet.'; }
+}
+
+async function loadAutopsy(){
+  try{
+    const a=await fetch('data/autopsy.json').then(r=>r.json());
+    $('#cases').innerHTML=a.cases.map(c=>`
+      <div class="case">
+        <div class="hd"><div class="jt">${esc(c.job_title)}</div><span class="pill">${esc(c.company)}</span><span class="pill">${esc(c.status)}</span></div>
+        <dl>
+          <dt>Applied</dt><dd>${esc(c.applied_on)}${c.days_after_post!=null?`, <b>${c.days_after_post} days</b> after the posting went up`:''}</dd>
+          <dt>Queue at that point</dt><dd>${fmt(c.pool_applications)} applications on the posting in total</dd>
+          <dt>This company's record</dt><dd>${fmt(c.company_applications)} applications, ${fmt(c.company_shortlisted)} shortlisted (${pctS(c.company_shortlisted,c.company_applications,1)})</dd>
+          <dt>Candidate</dt><dd>${c.candidate_years} years experience, ${c.candidate_skills.length} skills on the profile</dd>
+          <dt>Mandatory lines not evidenced</dt><dd>${c.missing.length? c.missing.map(m=>`<span class="pill">${esc(m)}</span>`).join('') : 'none: the candidate covered every mandatory skill'}</dd>
+        </dl>
+        <div class="why">${esc(c.verdict)}</div>
+      </div>`).join('');
+  }catch(e){ $('#cases').innerHTML='<div class="small">Autopsy data not loaded yet.</div>'; }
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+$('#toggleAll').onclick=()=>{ showingAll=!showingAll; renderTable(); };
+document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{
+  const k=+th.dataset.k; if(sortKey===k) sortDir*=-1; else { sortKey=k; sortDir = k===0?1:-1; }
+  renderTable();
+});
+boot();
+</script>
+</body>
+</html>
