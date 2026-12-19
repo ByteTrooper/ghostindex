@@ -121,7 +121,8 @@ footer{padding:40px 0 70px;color:var(--dim);font-size:12px}
     <div class="stat"><div class="n" id="s-comp">5,472</div><div class="l">companies that took 50 or more</div></div>
     <div class="stat hot"><div class="n" id="s-never">3,756</div><div class="l">of those 5,472 shortlisted nobody</div></div>
   </div>
-  <p class="small" style="margin-top:16px">The person who built this applied 677 times in 16 days: 20 rejections, 6 real conversations, 651 with no answer at all. That is one candidate's sample; the numbers below are the whole platform's.</p>
+  <p class="small" id="halfLine" style="margin-top:14px"></p>
+  <p class="small" style="margin-top:10px">The person who built this applied 677 times in 16 days: 20 rejections, 6 real conversations, 651 with no answer at all. That is one candidate's sample; the numbers below are the whole platform's.</p>
   <div class="searchbox">
     <input type="search" id="q" placeholder="Search a company. Try a name from a posting you were rejected by." autocomplete="off" spellcheck="false">
     <div class="suggest" id="sug"></div>
@@ -214,6 +215,11 @@ function renderHero(){
   }
   $('#s-comp').textContent = fmt(n);
   $('#s-never').textContent = fmt(never)+' ('+pctS(never,n,1)+')';
+  const tot = DATA.rows.reduce((s,r)=>s+r[1],0);
+  const toGhosts = DATA.rows.reduce((s,r)=>s+(r[3]===0?r[1]:0),0);
+  const outside = t? (+t.applications - tot) : null;
+  const outsideCompanies = t? (+t.companies_with_any - n) : null;
+  $('#halfLine').innerHTML = `<b>${fmt(toGhosts)} of the ${fmt(tot)} applications</b> that went to these ${fmt(n)} companies went to one that shortlisted nobody: ${pctS(toGhosts,tot,1)}.`+(outside!=null?` The other ${fmt(outside)} applications sit in ${fmt(outsideCompanies)} companies that took fewer than 50 each.`:'');
 }
 
 function touched(r){ return r[2]+r[3]+r[4]+r[5]; }
@@ -357,6 +363,7 @@ function renderMethod(){
       <li>Status is the recruiter's <b>latest</b> action. A shortlist that was later rejected reads as rejected; the dataset does not keep the full trail.</li>
       <li>Company names are <b>fictional</b> in this dataset. The behaviour is real; the names are not. Do not go and name a real company on the strength of a row here.</li>
       <li>Every number on this page comes from a read-only query against the hirist MCP. The queries are in the repo under <span class="mono">queries/</span>.</li>
+      <li>The "more than half" figure in the header is computed from <span class="mono">data/companies.json</span>: applications to companies with zero shortlists, divided by all applications to the 5,472. Nothing else is derived.</li>
     </ul>
     <div class="tiny" style="margin-top:14px">${ds?('dataset_info: '+ds):''}</div>`;
 }
