@@ -388,9 +388,19 @@ async function loadAutopsy(){
           <dt>Candidate</dt><dd>${c.candidate_years} years of experience recorded in the dataset</dd>
           <dt>Mandatory lines not evidenced</dt><dd>${c.missing.length? c.missing.map(m=>`<span class="pill">${esc(m)}</span>`).join('') : 'none: the candidate covered every mandatory skill'}</dd>
         </dl>
-        <div class="why">${esc(c.verdict)}</div>
+        <div class="why">${esc(verdictFor(c))}</div>
       </div>`).join('');
   }catch(e){ $('#cases').innerHTML='<div class="small">Autopsy data not loaded yet.</div>'; }
+}
+
+function verdictFor(c){
+  const f=n=>Number(n).toLocaleString('en-US');
+  const parts=[];
+  if(c.days_after!=null) parts.push(`Applied ${c.days_after} day${c.days_after==1?'':'s'} after the posting went up; ${f(c.pool_applications)} applications ended up on it.`);
+  parts.push(`The company shortlisted ${f(c.company_shortlisted)} of ${f(c.company_applications)} applications it received (${pctS(c.company_shortlisted,c.company_applications,1)}).`);
+  if(c.missing && c.missing.length) parts.push(`The posting marks ${c.missing.slice(0,3).join(', ')} as mandatory, and the profile does not list ${c.missing.length>1?'them':'it'}. That is a filter that fires before a human reads anything.`);
+  else parts.push('The profile covers every mandatory skill on the posting, so the rejection came from something this dataset does not record.');
+  return parts.join(' ');
 }
 
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
