@@ -1,0 +1,106 @@
+{
+ "lede": "A profile of 23 skills (Python, SQL, AWS, Microservices Architecture, RESTful API, Backend Architecture, LLM, Cloud and others). For every skill the profile does not have, the count is the number of active postings at 3 years or less that become reachable if you add it and nothing else changes. Reachable means every mandatory skill the posting lists is one you have.",
+ "profile": {
+  "skills": [
+   {
+    "skill": "Python",
+    "postings": 31092
+   },
+   {
+    "skill": "SQL",
+    "postings": 18477
+   },
+   {
+    "skill": "AWS",
+    "postings": 15949
+   },
+   {
+    "skill": "Microservices Architecture",
+    "postings": 12760
+   },
+   {
+    "skill": "RESTful API",
+    "postings": 11318
+   },
+   {
+    "skill": "Backend Architecture",
+    "postings": 8096
+   },
+   {
+    "skill": "LLM",
+    "postings": 6896
+   },
+   {
+    "skill": "Cloud",
+    "postings": 6896
+   },
+   {
+    "skill": "REST API",
+    "postings": 5919
+   },
+   {
+    "skill": "PostgreSQL",
+    "postings": 5889
+   },
+   {
+    "skill": "MySQL",
+    "postings": 5659
+   },
+   {
+    "skill": "Generative AI",
+    "postings": 5424
+   },
+   {
+    "skill": "Kubernetes",
+    "postings": 4583
+   },
+   {
+    "skill": "MongoDB",
+    "postings": 4511
+   },
+   {
+    "skill": "NoSQL",
+    "postings": 4446
+   },
+   {
+    "skill": "CI/CD Pipeline",
+    "postings": 4308
+   },
+   {
+    "skill": "Linux",
+    "postings": 4017
+   },
+   {
+    "skill": "Docker",
+    "postings": 3222
+   },
+   {
+    "skill": "FastAPI",
+    "postings": 2605
+   },
+   {
+    "skill": "Git",
+    "postings": 1261
+   },
+   {
+    "skill": "Redis",
+    "postings": 868
+   },
+   {
+    "skill": "WebSockets",
+    "postings": 313
+   },
+   {
+    "skill": "Celery",
+    "postings": 24
+   }
+  ],
+  "rule": "matched on exact job_skills strings"
+ },
+ "universe": {
+  "active_jobs": 19909,
+  "jobs_open_now": 260,
+  "max_experience": 3
+ },
+ "skills": []
+}
