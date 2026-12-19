@@ -1,0 +1,98 @@
+{
+ "generated_at": "2026-12-19T12:51:21.705Z",
+ "source": "hirist MCP (read-only), run_sql over applications, jobs, companies",
+ "denominator": {
+  "companies_with_at_least_50_applications": 5472
+ },
+ "totals": {
+  "companies_with_any": 9939,
+  "ever_shortlisted": 2120,
+  "never_shortlisted": 7819,
+  "under_one_pct": 8487,
+  "applications": 1413004,
+  "shortlists": 22144
+ },
+ "platform": [
+  {
+   "status": "Applied",
+   "n": 1156091
+  },
+  {
+   "status": "Rejected",
+   "n": 101080
+  },
+  {
+   "status": "Viewed",
+   "n": 94560
+  },
+  {
+   "status": "Downloaded",
+   "n": 31949
+  },
+  {
+   "status": "Shortlisted",
+   "n": 22144
+  },
+  {
+   "status": "Saved",
+   "n": 4188
+  },
+  {
+   "status": "Other",
+   "n": 2992
+  }
+ ],
+ "dataset_info": [
+  {
+   "k": "applications",
+   "v": "1413004"
+  },
+  {
+   "k": "built_on",
+   "v": "2026-12-15"
+  },
+  {
+   "k": "candidates",
+   "v": "100000"
+  },
+  {
+   "k": "description",
+   "v": "A slice of hirist.com: real jobs, applications and candidate career data with fictional names for people, companies and institutes. Built for hirist Techground 2026."
+  },
+  {
+   "k": "hiring_companies",
+   "v": "10000"
+  },
+  {
+   "k": "institutes",
+   "v": "37491"
+  },
+  {
+   "k": "jobs",
+   "v": "125543"
+  },
+  {
+   "k": "jobs_posted_since",
+   "v": "2025-01-01"
+  },
+  {
+   "k": "privacy",
+   "v": "No real names, emails, phones, dates of birth, resumes, links or IDs. Company and institute names are fictional. Job text is scrubbed of company names, emails, URLs and phone numbers."
+  },
+  {
+   "k": "total_unique_companies",
+   "v": "70134"
+  }
+ ],
+ "jobs_range": {
+  "first_post": "2025-01-02 09:41:31",
+  "last_post": "2026-12-15 15:20:38",
+  "jobs": 125543,
+  "active_jobs": 95715
+ },
+ "applications_range": {
+  "first_app": "2014-08-18",
+  "last_app": "2026-12-15",
+  "applications": 1413004
+ }
+}
