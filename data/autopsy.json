@@ -1,0 +1,167 @@
+{
+ "note": "Each case is one rejected application in the dataset, picked for how much of the trail it has: posting date, queue size, company record, mandatory skills.",
+ "cases": [
+  {
+   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "status": "Rejected",
+   "applied_on": "2026-12-07",
+   "posted_on": "2026-12-07",
+   "days_after": 0,
+   "pool_applications": 1533,
+   "company_applications": 5584,
+   "company_shortlisted": 173,
+   "candidate_years": 2,
+   "candidate_skills": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "missing": [
+    "angularjs",
+    "application architecture",
+    "django",
+    "flask",
+    "python",
+    "ruby on rails",
+    "sql"
+   ],
+   "pay": [
+    7,
+    10
+   ],
+   "verdict": "Applied 0 days after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+  },
+  {
+   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "status": "Rejected",
+   "applied_on": "2026-12-07",
+   "posted_on": "2026-12-07",
+   "days_after": 0,
+   "pool_applications": 1533,
+   "company_applications": 5584,
+   "company_shortlisted": 173,
+   "candidate_years": 3.2,
+   "candidate_skills": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "missing": [
+    "angularjs",
+    "application architecture",
+    "django",
+    "flask",
+    "node.js",
+    "ruby on rails"
+   ],
+   "pay": [
+    7,
+    10
+   ],
+   "verdict": "Applied 0 days after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+  },
+  {
+   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "status": "Rejected",
+   "applied_on": "2026-12-08",
+   "posted_on": "2026-12-07",
+   "days_after": 1,
+   "pool_applications": 1533,
+   "company_applications": 5584,
+   "company_shortlisted": 173,
+   "candidate_years": 2,
+   "candidate_skills": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "missing": [
+    "angularjs",
+    "application architecture",
+    "django",
+    "flask",
+    "node.js",
+    "ruby on rails",
+    "sql"
+   ],
+   "pay": [
+    7,
+    10
+   ],
+   "verdict": "Applied 1 day after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, django as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+  },
+  {
+   "job_title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "status": "Rejected",
+   "applied_on": "2026-12-08",
+   "posted_on": "2026-12-07",
+   "days_after": 1,
+   "pool_applications": 1533,
+   "company_applications": 5584,
+   "company_shortlisted": 173,
+   "candidate_years": 3,
+   "candidate_skills": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "missing": [
+    "angularjs",
+    "application architecture",
+    "flask",
+    "node.js",
+    "ruby on rails"
+   ],
+   "pay": [
+    7,
+    10
+   ],
+   "verdict": "Applied 1 day after the posting went up, with 1533 applications on it in the end. This company shortlisted 173 of 5584 applications (3.1%). The posting marks angularjs, application architecture, flask as mandatory; the profile does not list them. That is a filter that fires before a human reads anything."
+  }
+ ]
+}
